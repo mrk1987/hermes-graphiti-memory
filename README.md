@@ -146,10 +146,12 @@ HERMES_HOME=/path/to/profile python scripts/readonly_smoke.py
 `readonly_smoke.py` only calls MCP `get_status` and `search_memory_facts`. It
 does not initialize the provider, replay, queue, spool, or call any mutation tool.
 
-### Shared FalkorDB graph (read-only)
+### Shared FalkorDB graph
 
 For a Graphiti MCP endpoint already bound to the shared `main` graph, set
-`memory.graphiti-memory.shared_main_read_only: true`. The provider omits
-namespace filters on searches and allows only status and fact/node search.
-Turn sync, session-end ingestion, mirrored memory writes, and replay are
-disabled in this mode. Use an endpoint dedicated to the intended graph.
+`memory.graphiti-memory.shared_main: true`. The provider omits namespace
+filters on searches, directs every episode write to `main`, and rejects
+graph deletions. Use an endpoint dedicated to the intended graph.
+
+Set `memory.graphiti-memory.shared_main_read_only: true` to disable writes,
+including turn sync, session-end ingestion, mirrored memory writes, and replay.
